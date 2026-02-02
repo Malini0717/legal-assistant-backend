@@ -18,8 +18,10 @@ from app.services.firebase_chat_history import firebase_chat_history
 import PyPDF2
 import io
 from PIL import Image
+
 import pytesseract
 import os
+from app.api import courts, lawyers
 
 # Set Tesseract path for Windows
 if os.name == 'nt':  # Windows
@@ -28,7 +30,8 @@ if os.name == 'nt':  # Windows
 # ✅ FIXED: Single router declaration with courts included
 router = APIRouter(prefix="/api/v1", tags=["legal-gps"])
 router.include_router(courts.router)  # ✅ Courts router included
-
+router.include_router(courts.router)
+router.include_router(lawyers.router) 
 # ==================== CORE ENDPOINTS ====================
 
 @router.post("/chat", response_model=ChatResponse)
